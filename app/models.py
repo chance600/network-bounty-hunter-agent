@@ -24,7 +24,13 @@ class NeedSpec(BaseModel):
 
 
 class Contact(BaseModel):
-    """A contact in the network."""
+    """A contact in the network.
+
+    The extra address and waste fields mirror the Waste-map asset shape
+    (sector, sub_sector, city, state, zip, lat, lng, waste_tons_yr) so a
+    fixture can sit in for that map. They are optional so the original
+    packaging contacts still validate.
+    """
     id: str
     name: str
     title: Optional[str] = None
@@ -35,7 +41,21 @@ class Contact(BaseModel):
     last_interaction: Optional[datetime] = None
     tags: List[str] = Field(default_factory=list)
     notes: str = ""
-    source: str = "manual"  # "linkedin_comet", "manual", etc.
+    source: str = "manual"  # "linkedin_comet", "manual", "fixture", etc.
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    sector: Optional[str] = None
+    sub_sector: Optional[str] = None
+    city: Optional[str] = None
+    state: Optional[str] = None
+    zip_code: Optional[str] = None
+    lat: Optional[float] = None
+    lng: Optional[float] = None
+    role: Optional[str] = None  # outlet, generator, hauler
+    accepts: List[str] = Field(default_factory=list)
+    capacity_gal_week: Optional[int] = None
+    waste_tons_yr: Optional[float] = None
+    search_index: Optional[str] = None
 
 
 class PersonLead(BaseModel):

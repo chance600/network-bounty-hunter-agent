@@ -1,9 +1,10 @@
-"""Network Bounty Hunter Agent - Connector Matchmaking System.
+"""Network Bounty Hunter Agent package.
 
-Monitors LinkedIn posts for needs and matches them with your contacts.
+Import `app.agent` only after choosing a runtime. With `NBH_OFFLINE=1` the
+module loads local tools and fixture contacts and does not touch Google
+auth. Without that variable, importing `app.agent` still tries to build the
+live Vertex agent.
+
+`Need` and `OpportunitySummary` were previously re-exported here but are not
+defined on `app.models`, so this package no longer imports them at load.
 """
-
-from app.agent import app
-from app.models import Contact, Need, OpportunitySummary
-
-__all__ = ['app', 'Contact', 'Need', 'OpportunitySummary']
