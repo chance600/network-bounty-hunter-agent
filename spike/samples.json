@@ -1,0 +1,3956 @@
+{
+  "pinned_base_sha": "2c6fc2563325347be4ae73caa1e97005343d95a0",
+  "llm": "deterministic-stub",
+  "real_model_requirements": [
+    "Python packages google-adk, google-cloud-aiplatform, and google-auth (requirements.txt). Not installed here.",
+    "A Google Cloud project with the Vertex AI API enabled. This spike does not create one.",
+    "Application Default Credentials with permission to call Vertex (roles/aiplatform.user). This spike does not authenticate.",
+    "Env when NBH_OFFLINE is unset: GOOGLE_CLOUD_PROJECT from the ADC project, GOOGLE_CLOUD_LOCATION=global, GOOGLE_GENAI_USE_VERTEXAI=True.",
+    "Model id hardcoded on the Agent: gemini-2.5-flash.",
+    "The Agent instruction and tool docstrings in app/agent.py. The model routes tools and would write prose; the tools do the local scoring.",
+    "No SMTP, LinkedIn, or Perplexity key. Drafts only. Do not add a send tool."
+  ],
+  "runtime": {
+    "nbh_offline": "1",
+    "google_adk": "unavailable (ModuleNotFoundError: No module named 'google')",
+    "google_auth": "unavailable (ModuleNotFoundError: No module named 'google')",
+    "vertex_called": false,
+    "perplexity_called": false
+  },
+  "emails_sent": 0,
+  "checks_passed": true,
+  "check_errors": [],
+  "runs": {
+    "best": {
+      "ask": "find outlets for 10k gal/week of acid whey in Wisconsin",
+      "as_of": "2026-12-16",
+      "fixture_count": 20,
+      "need": {
+        "author": "Waste Network",
+        "need_type": "outlet",
+        "keywords": [
+          "acid-whey",
+          "whey",
+          "outlet"
+        ],
+        "context": "find outlets for 10k gal/week of acid whey in Wisconsin",
+        "mode": "waste_outlet",
+        "stream": "acid whey",
+        "geography": [
+          "WI"
+        ],
+        "volume_gal_week": 10000,
+        "outlet_weights": {
+          "digester": 0.25,
+          "whey_buyer": 0.2,
+          "feed": 0.16,
+          "hauler": 0.12,
+          "compost": 0.05,
+          "generator": 0.02
+        }
+      },
+      "need_spec": {
+        "id": "need-3db8f50fbf35",
+        "created_at": "2026-12-16T00:00:00",
+        "user_id": "default_user",
+        "raw_input": "find outlets for 10k gal/week of acid whey in Wisconsin",
+        "objective_type": "partner",
+        "target_persona": {
+          "industry": [
+            "dairy waste"
+          ],
+          "company_type": [
+            "digester",
+            "hauler",
+            "feed",
+            "compost",
+            "whey buyer"
+          ]
+        },
+        "geography": [
+          "WI"
+        ],
+        "keywords_must": [
+          "acid-whey",
+          "whey",
+          "outlet"
+        ],
+        "keywords_avoid": [],
+        "time_urgency": "medium",
+        "ask_shape": "20-min fit call, draft only"
+      },
+      "need_spec_note": "objective_type is partner because the model has no outlet or broker value.",
+      "ranked_contacts": {
+        "author_need": "Waste Network needs outlet",
+        "keywords": [
+          "acid-whey",
+          "whey",
+          "outlet"
+        ],
+        "stream": "acid whey",
+        "geography": [
+          "WI"
+        ],
+        "volume_gal_week": 10000,
+        "matches": [
+          {
+            "contact": {
+              "id": "wn01",
+              "name": "Annika Solberg",
+              "title": "Feedstock Director",
+              "company": "Black Earth Digester",
+              "location": "Black Earth, WI",
+              "profile_url": null,
+              "relationship_strength": 0.8,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Fixture says the digester takes liquid dairy residuals.",
+              "source": "fixture",
+              "email": "annika.solberg@example.com",
+              "phone": "555-010-1001",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Black Earth",
+              "state": "WI",
+              "zip_code": "53515",
+              "lat": 43.14,
+              "lng": -89.75,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 26000,
+              "waste_tons_yr": 5638.0,
+              "search_index": "annika solberg black earth digester food manufacturers/processors anaerobic digester black earth wi"
+            },
+            "rank_score": 0.984,
+            "rank_justification": "Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.92,
+            "relationship_score": 0.8,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.98,
+            "relevance": 0.92,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.12,
+              "relationship": 0.064,
+              "raw": 0.984
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn02",
+              "name": "Mara Ellison",
+              "title": "Outlet Manager",
+              "company": "Fox River Digester Co-op",
+              "location": "Fond du Lac, WI",
+              "profile_url": null,
+              "relationship_strength": 0.45,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "mara.ellison@example.com",
+              "phone": "555-010-1002",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Fond du Lac",
+              "state": "WI",
+              "zip_code": "54935",
+              "lat": 43.77,
+              "lng": -88.45,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 18000,
+              "waste_tons_yr": 3903.0,
+              "search_index": "mara ellison fox river digester co-op food manufacturers/processors anaerobic digester fond du lac wi"
+            },
+            "rank_score": 0.9560000000000001,
+            "rank_justification": "Anaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.92,
+            "relationship_score": 0.45,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.96,
+            "relevance": 0.92,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.12,
+              "relationship": 0.036,
+              "raw": 0.956
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn03",
+              "name": "Helen Voss",
+              "title": "Procurement Lead",
+              "company": "Lakeshore Whey Nutrition",
+              "location": "Green Bay, WI",
+              "profile_url": null,
+              "relationship_strength": 0.35,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "acid-whey",
+                "whey-buyer",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Buys acid whey rather than generating it.",
+              "source": "fixture",
+              "email": "helen.voss@example.com",
+              "phone": "555-010-1003",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Green Bay",
+              "state": "WI",
+              "zip_code": "54301",
+              "lat": 44.51,
+              "lng": -88.01,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 22000,
+              "waste_tons_yr": 4770.0,
+              "search_index": "helen voss lakeshore whey nutrition food manufacturers/processors dairy processing green bay wi"
+            },
+            "rank_score": 0.898,
+            "rank_justification": "Dairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.87,
+            "relationship_score": 0.35,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.9,
+            "relevance": 0.87,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Dairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.2,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.12,
+              "relationship": 0.028,
+              "raw": 0.898
+            },
+            "outlet_key": "whey_buyer"
+          },
+          {
+            "contact": {
+              "id": "wn04",
+              "name": "Owen Brant",
+              "title": "Plant Lead",
+              "company": "Driftless Biogas Works",
+              "location": "Platteville, WI",
+              "profile_url": null,
+              "relationship_strength": 0.4,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Capacity sits under a 10k gal/week ask.",
+              "source": "fixture",
+              "email": "owen.brant@example.com",
+              "phone": "555-010-1004",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Platteville",
+              "state": "WI",
+              "zip_code": "53818",
+              "lat": 42.73,
+              "lng": -90.48,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 9000,
+              "waste_tons_yr": 1952.0,
+              "search_index": "owen brant driftless biogas works food manufacturers/processors anaerobic digester platteville wi"
+            },
+            "rank_score": 0.8820000000000001,
+            "rank_justification": "Anaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.8500000000000001,
+            "relationship_score": 0.4,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.88,
+            "relevance": 0.85,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.05,
+              "relationship": 0.032,
+              "raw": 0.882
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn05",
+              "name": "Priya Nand",
+              "title": "Commodity Buyer",
+              "company": "Coulee Feed Blenders",
+              "location": "La Crosse, WI",
+              "profile_url": null,
+              "relationship_strength": 0.3,
+              "last_interaction": null,
+              "tags": [
+                "feed",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "priya.nand@example.com",
+              "phone": "555-010-1005",
+              "sector": "Food Wholesale/Retail",
+              "sub_sector": "Animal Feed Buyer",
+              "city": "La Crosse",
+              "state": "WI",
+              "zip_code": "54601",
+              "lat": 43.8,
+              "lng": -91.24,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 14000,
+              "waste_tons_yr": 3036.0,
+              "search_index": "priya nand coulee feed blenders food wholesale/retail animal feed buyer la crosse wi"
+            },
+            "rank_score": 0.854,
+            "rank_justification": "Animal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.83,
+            "relationship_score": 0.3,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.85,
+            "relevance": 0.83,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Animal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.16,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.12,
+              "relationship": 0.024,
+              "raw": 0.854
+            },
+            "outlet_key": "feed"
+          },
+          {
+            "contact": {
+              "id": "wn06",
+              "name": "Chris Daley",
+              "title": "Dispatcher",
+              "company": "Badger Liquid Haul",
+              "location": "Appleton, WI",
+              "profile_url": null,
+              "relationship_strength": 0.55,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "acid-whey",
+                "dairy",
+                "wisconsin"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Hauls liquid dairy residuals. Not a sink.",
+              "source": "fixture",
+              "email": "chris.daley@example.com",
+              "phone": "555-010-1006",
+              "sector": "Logistics",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "Appleton",
+              "state": "WI",
+              "zip_code": "54911",
+              "lat": 44.26,
+              "lng": -88.42,
+              "role": "hauler",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 12000,
+              "waste_tons_yr": 2602.0,
+              "search_index": "chris daley badger liquid haul logistics liquid waste hauler appleton wi"
+            },
+            "rank_score": 0.834,
+            "rank_justification": "Liquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.7899999999999999,
+            "relationship_score": 0.55,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.83,
+            "relevance": 0.79,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Liquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.12,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.12,
+              "relationship": 0.044,
+              "raw": 0.834
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn11",
+              "name": "Robin Cho",
+              "title": "Buyer",
+              "company": "Heartland Calf Nutrition",
+              "location": "Stevens Point, WI",
+              "profile_url": null,
+              "relationship_strength": 0.28,
+              "last_interaction": null,
+              "tags": [
+                "feed",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Capacity is well under 10k gal/week.",
+              "source": "fixture",
+              "email": "robin.cho@example.com",
+              "phone": "555-010-1011",
+              "sector": "Food Wholesale/Retail",
+              "sub_sector": "Animal Feed Buyer",
+              "city": "Stevens Point",
+              "state": "WI",
+              "zip_code": "54481",
+              "lat": 44.52,
+              "lng": -89.57,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 6000,
+              "waste_tons_yr": 1301.0,
+              "search_index": "robin cho heartland calf nutrition food wholesale/retail animal feed buyer stevens point wi"
+            },
+            "rank_score": 0.7824,
+            "rank_justification": "Animal Feed Buyer in Stevens Point, WI. Fixture accepts acid whey, dairy by-product. Capacity 6,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.76,
+            "relationship_score": 0.28,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.78,
+            "relevance": 0.76,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Animal Feed Buyer in Stevens Point, WI. Fixture accepts acid whey, dairy by-product. Capacity 6,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.16,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.05,
+              "relationship": 0.0224,
+              "raw": 0.7824
+            },
+            "outlet_key": "feed"
+          },
+          {
+            "contact": {
+              "id": "wn09",
+              "name": "Frank Nguyen",
+              "title": "Feedstock Manager",
+              "company": "Cedar Bend Digester",
+              "location": "Cedar Rapids, IA",
+              "profile_url": null,
+              "relationship_strength": 0.22,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "iowa",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "frank.nguyen@example.com",
+              "phone": "555-010-1009",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Cedar Rapids",
+              "state": "IA",
+              "zip_code": "52401",
+              "lat": 41.98,
+              "lng": -91.67,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 20000,
+              "waste_tons_yr": 4337.0,
+              "search_index": "frank nguyen cedar bend digester food manufacturers/processors anaerobic digester cedar rapids ia"
+            },
+            "rank_score": 0.7575999999999999,
+            "rank_justification": "Anaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.74,
+            "relationship_score": 0.22,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.76,
+            "relevance": 0.74,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.12,
+              "relationship": 0.0176,
+              "raw": 0.7576
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn07",
+              "name": "Pete Harmon",
+              "title": "Owner",
+              "company": "Kettle Moraine Tank Lines",
+              "location": "West Bend, WI",
+              "profile_url": null,
+              "relationship_strength": 0.25,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "dairy",
+                "wisconsin"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "pete.harmon@example.com",
+              "phone": "555-010-1007",
+              "sector": "Logistics",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "West Bend",
+              "state": "WI",
+              "zip_code": "53095",
+              "lat": 43.43,
+              "lng": -88.18,
+              "role": "hauler",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 8000,
+              "waste_tons_yr": 1735.0,
+              "search_index": "pete harmon kettle moraine tank lines logistics liquid waste hauler west bend wi"
+            },
+            "rank_score": 0.74,
+            "rank_justification": "Liquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.72,
+            "relationship_score": 0.25,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.74,
+            "relevance": 0.72,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Liquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.12,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.05,
+              "relationship": 0.02,
+              "raw": 0.74
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn08",
+              "name": "Dana Brooks",
+              "title": "Plant Engineer",
+              "company": "Twin Cities Whey Works",
+              "location": "Minneapolis, MN",
+              "profile_url": null,
+              "relationship_strength": 0.2,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "acid-whey",
+                "whey-buyer",
+                "minnesota",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Neighbor-state whey buyer.",
+              "source": "fixture",
+              "email": "dana.brooks@example.com",
+              "phone": "555-010-1008",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Minneapolis",
+              "state": "MN",
+              "zip_code": "55401",
+              "lat": 44.98,
+              "lng": -93.27,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "whey"
+              ],
+              "capacity_gal_week": 30000,
+              "waste_tons_yr": 6505.0,
+              "search_index": "dana brooks twin cities whey works food manufacturers/processors dairy processing minneapolis mn"
+            },
+            "rank_score": 0.7060000000000001,
+            "rank_justification": "Dairy Processing in Minneapolis, MN. Fixture accepts acid whey, whey. Capacity 30,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.6900000000000001,
+            "relationship_score": 0.2,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.71,
+            "relevance": 0.69,
+            "matching_expertise": [
+              "acid whey",
+              "whey"
+            ],
+            "why_good_match": "Dairy Processing in Minneapolis, MN. Fixture accepts acid whey, whey. Capacity 30,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.2,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.12,
+              "relationship": 0.016,
+              "raw": 0.706
+            },
+            "outlet_key": "whey_buyer"
+          },
+          {
+            "contact": {
+              "id": "wn10",
+              "name": "Kelly Moss",
+              "title": "Dispatch Manager",
+              "company": "Driftless Cross-State Cartage",
+              "location": "Dubuque, IA",
+              "profile_url": null,
+              "relationship_strength": 0.33,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "dairy",
+                "iowa"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "kelly.moss@example.com",
+              "phone": "555-010-1010",
+              "sector": "Logistics",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "Dubuque",
+              "state": "IA",
+              "zip_code": "52001",
+              "lat": 42.5,
+              "lng": -90.67,
+              "role": "hauler",
+              "accepts": [
+                "dairy by-product",
+                "acid whey"
+              ],
+              "capacity_gal_week": 16000,
+              "waste_tons_yr": 3469.0,
+              "search_index": "kelly moss driftless cross-state cartage logistics liquid waste hauler dubuque ia"
+            },
+            "rank_score": 0.6364,
+            "rank_justification": "Liquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.61,
+            "relationship_score": 0.33,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.64,
+            "relevance": 0.61,
+            "matching_expertise": [
+              "dairy by-product",
+              "acid whey"
+            ],
+            "why_good_match": "Liquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.12,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.12,
+              "relationship": 0.0264,
+              "raw": 0.6364
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn12",
+              "name": "Alex Quinn",
+              "title": "Business Development",
+              "company": "Valley Digester Co",
+              "location": "Tulare, CA",
+              "profile_url": null,
+              "relationship_strength": 0.15,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "california",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Strong technical fit, far from Wisconsin.",
+              "source": "fixture",
+              "email": "alex.quinn@example.com",
+              "phone": "555-010-1012",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Tulare",
+              "state": "CA",
+              "zip_code": "93274",
+              "lat": 36.21,
+              "lng": -119.35,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 40000,
+              "waste_tons_yr": 8674.0,
+              "search_index": "alex quinn valley digester co food manufacturers/processors anaerobic digester tulare ca"
+            },
+            "rank_score": 0.632,
+            "rank_justification": "Anaerobic Digester in Tulare, CA. Fixture accepts acid whey, dairy by-product. Capacity 40,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.62,
+            "relationship_score": 0.15,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.63,
+            "relevance": 0.62,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Tulare, CA. Fixture accepts acid whey, dairy by-product. Capacity 40,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.0,
+              "capacity_fit": 0.12,
+              "relationship": 0.012,
+              "raw": 0.632
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn13",
+              "name": "Jordan Blake",
+              "title": "Commodity Manager",
+              "company": "Hill Country Feed Supply",
+              "location": "Austin, TX",
+              "profile_url": null,
+              "relationship_strength": 0.12,
+              "last_interaction": null,
+              "tags": [
+                "feed",
+                "acid-whey",
+                "dairy",
+                "texas",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "jordan.blake@example.com",
+              "phone": "555-010-1013",
+              "sector": "Food Wholesale/Retail",
+              "sub_sector": "Animal Feed Buyer",
+              "city": "Austin",
+              "state": "TX",
+              "zip_code": "78701",
+              "lat": 30.27,
+              "lng": -97.74,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 20000,
+              "waste_tons_yr": 4337.0,
+              "search_index": "jordan blake hill country feed supply food wholesale/retail animal feed buyer austin tx"
+            },
+            "rank_score": 0.5396000000000001,
+            "rank_justification": "Animal Feed Buyer in Austin, TX. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.53,
+            "relationship_score": 0.12,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.54,
+            "relevance": 0.53,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Animal Feed Buyer in Austin, TX. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.25,
+              "outlet_fit": 0.16,
+              "geo_fit": 0.0,
+              "capacity_fit": 0.12,
+              "relationship": 0.0096,
+              "raw": 0.5396
+            },
+            "outlet_key": "feed"
+          },
+          {
+            "contact": {
+              "id": "wn16",
+              "name": "Tom Reilly",
+              "title": "Site Manager",
+              "company": "Marshfield Compost Yard",
+              "location": "Marshfield, WI",
+              "profile_url": null,
+              "relationship_strength": 0.2,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Takes solids, not liquid acid whey.",
+              "source": "fixture",
+              "email": "tom.reilly@example.com",
+              "phone": "555-010-1016",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Compost Buyer",
+              "city": "Marshfield",
+              "state": "WI",
+              "zip_code": "54449",
+              "lat": 44.67,
+              "lng": -90.17,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 5000,
+              "waste_tons_yr": 400.0,
+              "search_index": "tom reilly marshfield compost yard food manufacturers/processors compost buyer marshfield wi"
+            },
+            "rank_score": 0.366,
+            "rank_justification": "Compost Buyer in Marshfield, WI. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.35,
+            "relationship_score": 0.2,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.37,
+            "relevance": 0.35,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Marshfield, WI. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.05,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.0,
+              "relationship": 0.016,
+              "raw": 0.366
+            },
+            "outlet_key": "compost"
+          },
+          {
+            "contact": {
+              "id": "wn19",
+              "name": "Sam Iverson",
+              "title": "Operator",
+              "company": "Door County Organics",
+              "location": "Sturgeon Bay, WI",
+              "profile_url": null,
+              "relationship_strength": 0.16,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Small yard, solids only.",
+              "source": "fixture",
+              "email": "sam.iverson@example.com",
+              "phone": "555-010-1019",
+              "sector": "Farm",
+              "sub_sector": "Compost Buyer",
+              "city": "Sturgeon Bay",
+              "state": "WI",
+              "zip_code": "54235",
+              "lat": 44.83,
+              "lng": -87.38,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 2000,
+              "waste_tons_yr": 150.0,
+              "search_index": "sam iverson door county organics farm compost buyer sturgeon bay wi"
+            },
+            "rank_score": 0.36279999999999996,
+            "rank_justification": "Compost Buyer in Sturgeon Bay, WI. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.35,
+            "relationship_score": 0.16,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.36,
+            "relevance": 0.35,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Sturgeon Bay, WI. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.05,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.0,
+              "relationship": 0.0128,
+              "raw": 0.3628
+            },
+            "outlet_key": "compost"
+          },
+          {
+            "contact": {
+              "id": "wn14",
+              "name": "Luis Ortega",
+              "title": "Plant Manager",
+              "company": "Capitol Dairy Foods",
+              "location": "Madison, WI",
+              "profile_url": null,
+              "relationship_strength": 0.5,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "generator",
+                "wisconsin",
+                "acid-whey"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Generates acid whey. Not an outlet.",
+              "source": "fixture",
+              "email": "luis.ortega@example.com",
+              "phone": "555-010-1014",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Madison",
+              "state": "WI",
+              "zip_code": "53703",
+              "lat": 43.07,
+              "lng": -89.4,
+              "role": "generator",
+              "accepts": [],
+              "capacity_gal_week": null,
+              "waste_tons_yr": 2602.0,
+              "search_index": "luis ortega capitol dairy foods food manufacturers/processors dairy processing madison wi"
+            },
+            "rank_score": 0.36,
+            "rank_justification": "Dairy Processing in Madison, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.5,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.36,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "Dairy Processing"
+            ],
+            "why_good_match": "Dairy Processing in Madison, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.02,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.0,
+              "relationship": 0.04,
+              "raw": 0.36
+            },
+            "outlet_key": "generator"
+          },
+          {
+            "contact": {
+              "id": "wn15",
+              "name": "June Adler",
+              "title": "Sustainability Manager",
+              "company": "Northwoods Dairy Processors",
+              "location": "Eau Claire, WI",
+              "profile_url": null,
+              "relationship_strength": 0.18,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "generator",
+                "wisconsin"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Generator, not an outlet.",
+              "source": "fixture",
+              "email": "june.adler@example.com",
+              "phone": "555-010-1015",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Eau Claire",
+              "state": "WI",
+              "zip_code": "54701",
+              "lat": 44.81,
+              "lng": -91.5,
+              "role": "generator",
+              "accepts": [],
+              "capacity_gal_week": null,
+              "waste_tons_yr": 1735.0,
+              "search_index": "june adler northwoods dairy processors food manufacturers/processors dairy processing eau claire wi"
+            },
+            "rank_score": 0.33440000000000003,
+            "rank_justification": "Dairy Processing in Eau Claire, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.18,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.33,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "Dairy Processing"
+            ],
+            "why_good_match": "Dairy Processing in Eau Claire, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.02,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.0,
+              "relationship": 0.0144,
+              "raw": 0.3344
+            },
+            "outlet_key": "generator"
+          },
+          {
+            "contact": {
+              "id": "wn18",
+              "name": "Casey Nguyen",
+              "title": "Logistics Manager",
+              "company": "Lakeside Hotel Scrap Hauling",
+              "location": "Chicago, IL",
+              "profile_url": null,
+              "relationship_strength": 0.15,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "hospitality",
+                "illinois"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Hospitality scraps, not dairy.",
+              "source": "fixture",
+              "email": "casey.nguyen@example.com",
+              "phone": "555-010-1018",
+              "sector": "Hospitality",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "Chicago",
+              "state": "IL",
+              "zip_code": "60601",
+              "lat": 41.88,
+              "lng": -87.63,
+              "role": "hauler",
+              "accepts": [
+                "hospitality food waste"
+              ],
+              "capacity_gal_week": 7000,
+              "waste_tons_yr": 180.0,
+              "search_index": "casey nguyen lakeside hotel scrap hauling hospitality liquid waste hauler chicago il"
+            },
+            "rank_score": 0.252,
+            "rank_justification": "Liquid Waste Hauler in Chicago, IL. Fixture accepts hospitality food waste. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.24,
+            "relationship_score": 0.15,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.25,
+            "relevance": 0.24,
+            "matching_expertise": [
+              "hospitality food waste"
+            ],
+            "why_good_match": "Liquid Waste Hauler in Chicago, IL. Fixture accepts hospitality food waste. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.12,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.012,
+              "raw": 0.252
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn17",
+              "name": "Morgan Hale",
+              "title": "Buyer",
+              "company": "Prairie Compost Exchange",
+              "location": "Rochester, MN",
+              "profile_url": null,
+              "relationship_strength": 0.1,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "minnesota",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "morgan.hale@example.com",
+              "phone": "555-010-1017",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Compost Buyer",
+              "city": "Rochester",
+              "state": "MN",
+              "zip_code": "55901",
+              "lat": 44.01,
+              "lng": -92.48,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 4000,
+              "waste_tons_yr": 320.0,
+              "search_index": "morgan hale prairie compost exchange food manufacturers/processors compost buyer rochester mn"
+            },
+            "rank_score": 0.178,
+            "rank_justification": "Compost Buyer in Rochester, MN. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.16999999999999998,
+            "relationship_score": 0.1,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.18,
+            "relevance": 0.17,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Rochester, MN. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.05,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.008,
+              "raw": 0.178
+            },
+            "outlet_key": "compost"
+          },
+          {
+            "contact": {
+              "id": "wn20",
+              "name": "Riley Santos",
+              "title": "Buyer",
+              "company": "Gulf Compost Co-op",
+              "location": "Lakeland, FL",
+              "profile_url": null,
+              "relationship_strength": 0.05,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "florida",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Far from Wisconsin and wrong material.",
+              "source": "fixture",
+              "email": "riley.santos@example.com",
+              "phone": "555-010-1020",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Compost Buyer",
+              "city": "Lakeland",
+              "state": "FL",
+              "zip_code": "33801",
+              "lat": 28.04,
+              "lng": -81.95,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 3000,
+              "waste_tons_yr": 210.0,
+              "search_index": "riley santos gulf compost co-op food manufacturers/processors compost buyer lakeland fl"
+            },
+            "rank_score": 0.054000000000000006,
+            "rank_justification": "Compost Buyer in Lakeland, FL. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.05,
+            "relationship_score": 0.05,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.05,
+            "relevance": 0.05,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Lakeland, FL. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.05,
+              "geo_fit": 0.0,
+              "capacity_fit": 0.0,
+              "relationship": 0.004,
+              "raw": 0.054
+            },
+            "outlet_key": "compost"
+          }
+        ],
+        "total_candidates": 20,
+        "total_found": 20,
+        "need_spec_id": "need-3db8f50fbf35"
+      },
+      "drafts": [
+        {
+          "contact_id": "wn01",
+          "name": "Annika Solberg",
+          "company": "Black Earth Digester",
+          "draft": {
+            "channel": "email",
+            "subject": "acid whey: 10,000 gal/week in WI",
+            "body": "Hi Annika,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Black Earth Digester in Black Earth, WI is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at annika.solberg@example.com and 555-010-1001.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 535
+          }
+        },
+        {
+          "contact_id": "wn02",
+          "name": "Mara Ellison",
+          "company": "Fox River Digester Co-op",
+          "draft": {
+            "channel": "email",
+            "subject": "acid whey: 10,000 gal/week in WI",
+            "body": "Hi Mara,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Fox River Digester Co-op in Fond du Lac, WI is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at mara.ellison@example.com and 555-010-1002.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 535
+          }
+        },
+        {
+          "contact_id": "wn03",
+          "name": "Helen Voss",
+          "company": "Lakeshore Whey Nutrition",
+          "draft": {
+            "channel": "email",
+            "subject": "acid whey: 10,000 gal/week in WI",
+            "body": "Hi Helen,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Lakeshore Whey Nutrition in Green Bay, WI is on our fixture list as a Dairy Processing.\n\nDairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at helen.voss@example.com and 555-010-1003.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 525
+          }
+        },
+        {
+          "contact_id": "wn04",
+          "name": "Owen Brant",
+          "company": "Driftless Biogas Works",
+          "draft": {
+            "channel": "email",
+            "subject": "acid whey: 10,000 gal/week in WI",
+            "body": "Hi Owen,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Driftless Biogas Works in Platteville, WI is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at owen.brant@example.com and 555-010-1004.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 530
+          }
+        },
+        {
+          "contact_id": "wn05",
+          "name": "Priya Nand",
+          "company": "Coulee Feed Blenders",
+          "draft": {
+            "channel": "email",
+            "subject": "acid whey: 10,000 gal/week in WI",
+            "body": "Hi Priya,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Coulee Feed Blenders in La Crosse, WI is on our fixture list as an Animal Feed Buyer.\n\nAnimal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at priya.nand@example.com and 555-010-1005.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 524
+          }
+        }
+      ],
+      "legacy_intro_for_top_match": "Hi Annika,\n\nI came across someone on LinkedIn who's looking for help with acid whey, dairy by-product - right up your alley!\n\nThey seem like a great fit for your expertise. Would you be open to a quick intro? Happy to connect you if you have 15-20 mins to chat with them.\n\nLet me know!",
+      "summary": "**CONNECTOR OPPORTUNITY**\n\nSomeone needs: acid-whey, whey, outlet\n\nFound 5 contacts from your network who could help:\n\n1. **Annika Solberg** (Feedstock Director) - Match: 0.98\n   Expertise: acid whey, dairy by-product\n   Why: Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\n2. **Mara Ellison** (Outlet Manager) - Match: 0.96\n   Expertise: acid whey, dairy by-product\n   Why: Anaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\n3. **Helen Voss** (Procurement Lead) - Match: 0.9\n   Expertise: acid whey, dairy by-product\n   Why: Dairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\n4. **Owen Brant** (Plant Lead) - Match: 0.88\n   Expertise: acid whey, dairy by-product\n   Why: Anaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\n5. **Priya Nand** (Commodity Buyer) - Match: 0.85\n   Expertise: acid whey, dairy by-product\n   Why: Animal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\n\n**NEXT ACTIONS:**\n1. Review the draft for Annika Solberg (do not send it from this tool)\n2. If a person decides to send it, log the reply, then use the follow-up dates\n3. Track outcome on the pipeline board. Cards stay in drafted until a person acts.\n\n**VALUE**: A reviewed draft is the whole product of this run. Nothing was emailed.\n",
+      "follow_up_schedule": {
+        "policy": "drafts_only_never_send",
+        "as_of": "2026-12-16",
+        "day_count": "calendar days, not business days",
+        "note": "The board stage stays drafted. Dates after day 0 are a reminder list for a person.",
+        "items": [
+          {
+            "contact_id": "wn01",
+            "name": "Annika Solberg",
+            "company": "Black Earth Digester",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          },
+          {
+            "contact_id": "wn02",
+            "name": "Mara Ellison",
+            "company": "Fox River Digester Co-op",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          },
+          {
+            "contact_id": "wn03",
+            "name": "Helen Voss",
+            "company": "Lakeshore Whey Nutrition",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          },
+          {
+            "contact_id": "wn04",
+            "name": "Owen Brant",
+            "company": "Driftless Biogas Works",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          },
+          {
+            "contact_id": "wn05",
+            "name": "Priya Nand",
+            "company": "Coulee Feed Blenders",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          }
+        ]
+      },
+      "pipeline_board": {
+        "policy": "drafts_only_never_send",
+        "as_of": "2026-12-16",
+        "stage_counts": {
+          "drafted": 5,
+          "candidates": 8,
+          "backlog": 7
+        },
+        "cards": [
+          {
+            "id": "card-wn01",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn01",
+            "stage": "drafted",
+            "rank_score": 0.98,
+            "rank_justification": "Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "acid whey: 10,000 gal/week in WI",
+                "body": "Hi Annika,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Black Earth Digester in Black Earth, WI is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at annika.solberg@example.com and 555-010-1001.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 535
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Annika Solberg",
+            "company": "Black Earth Digester",
+            "location": "Black Earth, WI",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn02",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn02",
+            "stage": "drafted",
+            "rank_score": 0.96,
+            "rank_justification": "Anaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "acid whey: 10,000 gal/week in WI",
+                "body": "Hi Mara,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Fox River Digester Co-op in Fond du Lac, WI is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at mara.ellison@example.com and 555-010-1002.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 535
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Mara Ellison",
+            "company": "Fox River Digester Co-op",
+            "location": "Fond du Lac, WI",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn03",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn03",
+            "stage": "drafted",
+            "rank_score": 0.9,
+            "rank_justification": "Dairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "acid whey: 10,000 gal/week in WI",
+                "body": "Hi Helen,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Lakeshore Whey Nutrition in Green Bay, WI is on our fixture list as a Dairy Processing.\n\nDairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at helen.voss@example.com and 555-010-1003.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 525
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Helen Voss",
+            "company": "Lakeshore Whey Nutrition",
+            "location": "Green Bay, WI",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn04",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn04",
+            "stage": "drafted",
+            "rank_score": 0.88,
+            "rank_justification": "Anaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "acid whey: 10,000 gal/week in WI",
+                "body": "Hi Owen,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Driftless Biogas Works in Platteville, WI is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at owen.brant@example.com and 555-010-1004.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 530
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Owen Brant",
+            "company": "Driftless Biogas Works",
+            "location": "Platteville, WI",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn05",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn05",
+            "stage": "drafted",
+            "rank_score": 0.85,
+            "rank_justification": "Animal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "acid whey: 10,000 gal/week in WI",
+                "body": "Hi Priya,\n\nWaste Network is brokering 10,000 gal/week of acid whey in WI. Coulee Feed Blenders in La Crosse, WI is on our fixture list as an Animal Feed Buyer.\n\nAnimal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at priya.nand@example.com and 555-010-1005.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 524
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Priya Nand",
+            "company": "Coulee Feed Blenders",
+            "location": "La Crosse, WI",
+            "sub_sector": "Animal Feed Buyer"
+          },
+          {
+            "id": "card-wn06",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn06",
+            "stage": "candidates",
+            "rank_score": 0.83,
+            "rank_justification": "Liquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Chris Daley",
+            "company": "Badger Liquid Haul",
+            "location": "Appleton, WI",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn11",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn11",
+            "stage": "candidates",
+            "rank_score": 0.78,
+            "rank_justification": "Animal Feed Buyer in Stevens Point, WI. Fixture accepts acid whey, dairy by-product. Capacity 6,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Robin Cho",
+            "company": "Heartland Calf Nutrition",
+            "location": "Stevens Point, WI",
+            "sub_sector": "Animal Feed Buyer"
+          },
+          {
+            "id": "card-wn09",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn09",
+            "stage": "candidates",
+            "rank_score": 0.76,
+            "rank_justification": "Anaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Frank Nguyen",
+            "company": "Cedar Bend Digester",
+            "location": "Cedar Rapids, IA",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn07",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn07",
+            "stage": "candidates",
+            "rank_score": 0.74,
+            "rank_justification": "Liquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Pete Harmon",
+            "company": "Kettle Moraine Tank Lines",
+            "location": "West Bend, WI",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn08",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn08",
+            "stage": "candidates",
+            "rank_score": 0.71,
+            "rank_justification": "Dairy Processing in Minneapolis, MN. Fixture accepts acid whey, whey. Capacity 30,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Dana Brooks",
+            "company": "Twin Cities Whey Works",
+            "location": "Minneapolis, MN",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn10",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn10",
+            "stage": "candidates",
+            "rank_score": 0.64,
+            "rank_justification": "Liquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Kelly Moss",
+            "company": "Driftless Cross-State Cartage",
+            "location": "Dubuque, IA",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn12",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn12",
+            "stage": "candidates",
+            "rank_score": 0.63,
+            "rank_justification": "Anaerobic Digester in Tulare, CA. Fixture accepts acid whey, dairy by-product. Capacity 40,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Alex Quinn",
+            "company": "Valley Digester Co",
+            "location": "Tulare, CA",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn13",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn13",
+            "stage": "candidates",
+            "rank_score": 0.54,
+            "rank_justification": "Animal Feed Buyer in Austin, TX. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week vs asked 10,000. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Jordan Blake",
+            "company": "Hill Country Feed Supply",
+            "location": "Austin, TX",
+            "sub_sector": "Animal Feed Buyer"
+          },
+          {
+            "id": "card-wn16",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn16",
+            "stage": "backlog",
+            "rank_score": 0.37,
+            "rank_justification": "Compost Buyer in Marshfield, WI. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Tom Reilly",
+            "company": "Marshfield Compost Yard",
+            "location": "Marshfield, WI",
+            "sub_sector": "Compost Buyer"
+          },
+          {
+            "id": "card-wn19",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn19",
+            "stage": "backlog",
+            "rank_score": 0.36,
+            "rank_justification": "Compost Buyer in Sturgeon Bay, WI. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Sam Iverson",
+            "company": "Door County Organics",
+            "location": "Sturgeon Bay, WI",
+            "sub_sector": "Compost Buyer"
+          },
+          {
+            "id": "card-wn14",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn14",
+            "stage": "backlog",
+            "rank_score": 0.36,
+            "rank_justification": "Dairy Processing in Madison, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Luis Ortega",
+            "company": "Capitol Dairy Foods",
+            "location": "Madison, WI",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn15",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn15",
+            "stage": "backlog",
+            "rank_score": 0.33,
+            "rank_justification": "Dairy Processing in Eau Claire, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "June Adler",
+            "company": "Northwoods Dairy Processors",
+            "location": "Eau Claire, WI",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn18",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn18",
+            "stage": "backlog",
+            "rank_score": 0.25,
+            "rank_justification": "Liquid Waste Hauler in Chicago, IL. Fixture accepts hospitality food waste. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Casey Nguyen",
+            "company": "Lakeside Hotel Scrap Hauling",
+            "location": "Chicago, IL",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn17",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn17",
+            "stage": "backlog",
+            "rank_score": 0.18,
+            "rank_justification": "Compost Buyer in Rochester, MN. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Morgan Hale",
+            "company": "Prairie Compost Exchange",
+            "location": "Rochester, MN",
+            "sub_sector": "Compost Buyer"
+          },
+          {
+            "id": "card-wn20",
+            "need_spec_id": "need-3db8f50fbf35",
+            "contact_id": "wn20",
+            "stage": "backlog",
+            "rank_score": 0.05,
+            "rank_justification": "Compost Buyer in Lakeland, FL. Fixture accepts food waste solids. Listed capacity was not scored because the fixture does not accept this stream. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Riley Santos",
+            "company": "Gulf Compost Co-op",
+            "location": "Lakeland, FL",
+            "sub_sector": "Compost Buyer"
+          }
+        ]
+      },
+      "emails_sent": 0,
+      "messages_sent": 0,
+      "stages_used": [
+        "backlog",
+        "candidates",
+        "drafted"
+      ]
+    },
+    "typical": {
+      "ask": "need a hauler for dairy processor by-products near Dubuque Iowa",
+      "as_of": "2026-12-16",
+      "fixture_count": 20,
+      "need": {
+        "author": "Waste Network",
+        "need_type": "outlet",
+        "keywords": [
+          "dairy",
+          "hauler"
+        ],
+        "context": "need a hauler for dairy processor by-products near Dubuque Iowa",
+        "mode": "waste_outlet",
+        "stream": "dairy by-product",
+        "geography": [
+          "IA"
+        ],
+        "volume_gal_week": null,
+        "outlet_weights": {
+          "digester": 0.06,
+          "whey_buyer": 0.06,
+          "feed": 0.06,
+          "hauler": 0.25,
+          "compost": 0.06,
+          "generator": 0.02
+        }
+      },
+      "need_spec": {
+        "id": "need-8cae14fcc8c3",
+        "created_at": "2026-12-16T00:00:00",
+        "user_id": "default_user",
+        "raw_input": "need a hauler for dairy processor by-products near Dubuque Iowa",
+        "objective_type": "partner",
+        "target_persona": {
+          "industry": [
+            "dairy waste"
+          ],
+          "company_type": [
+            "digester",
+            "hauler",
+            "feed",
+            "compost",
+            "whey buyer"
+          ]
+        },
+        "geography": [
+          "IA"
+        ],
+        "keywords_must": [
+          "dairy",
+          "hauler"
+        ],
+        "keywords_avoid": [],
+        "time_urgency": "medium",
+        "ask_shape": "20-min fit call, draft only"
+      },
+      "need_spec_note": "objective_type is partner because the model has no outlet or broker value.",
+      "ranked_contacts": {
+        "author_need": "Waste Network needs outlet",
+        "keywords": [
+          "dairy",
+          "hauler"
+        ],
+        "stream": "dairy by-product",
+        "geography": [
+          "IA"
+        ],
+        "volume_gal_week": null,
+        "matches": [
+          {
+            "contact": {
+              "id": "wn10",
+              "name": "Kelly Moss",
+              "title": "Dispatch Manager",
+              "company": "Driftless Cross-State Cartage",
+              "location": "Dubuque, IA",
+              "profile_url": null,
+              "relationship_strength": 0.33,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "dairy",
+                "iowa"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "kelly.moss@example.com",
+              "phone": "555-010-1010",
+              "sector": "Logistics",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "Dubuque",
+              "state": "IA",
+              "zip_code": "52001",
+              "lat": 42.5,
+              "lng": -90.67,
+              "role": "hauler",
+              "accepts": [
+                "dairy by-product",
+                "acid whey"
+              ],
+              "capacity_gal_week": 16000,
+              "waste_tons_yr": 3469.0,
+              "search_index": "kelly moss driftless cross-state cartage logistics liquid waste hauler dubuque ia"
+            },
+            "rank_score": 0.7163999999999999,
+            "rank_justification": "Liquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.69,
+            "relationship_score": 0.33,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.72,
+            "relevance": 0.69,
+            "matching_expertise": [
+              "dairy by-product",
+              "acid whey"
+            ],
+            "why_good_match": "Liquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.0,
+              "relationship": 0.0264,
+              "raw": 0.7164
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn06",
+              "name": "Chris Daley",
+              "title": "Dispatcher",
+              "company": "Badger Liquid Haul",
+              "location": "Appleton, WI",
+              "profile_url": null,
+              "relationship_strength": 0.55,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "acid-whey",
+                "dairy",
+                "wisconsin"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Hauls liquid dairy residuals. Not a sink.",
+              "source": "fixture",
+              "email": "chris.daley@example.com",
+              "phone": "555-010-1006",
+              "sector": "Logistics",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "Appleton",
+              "state": "WI",
+              "zip_code": "54911",
+              "lat": 44.26,
+              "lng": -88.42,
+              "role": "hauler",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 12000,
+              "waste_tons_yr": 2602.0,
+              "search_index": "chris daley badger liquid haul logistics liquid waste hauler appleton wi"
+            },
+            "rank_score": 0.554,
+            "rank_justification": "Liquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.51,
+            "relationship_score": 0.55,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.55,
+            "relevance": 0.51,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Liquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.044,
+              "raw": 0.554
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn07",
+              "name": "Pete Harmon",
+              "title": "Owner",
+              "company": "Kettle Moraine Tank Lines",
+              "location": "West Bend, WI",
+              "profile_url": null,
+              "relationship_strength": 0.25,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "dairy",
+                "wisconsin"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "pete.harmon@example.com",
+              "phone": "555-010-1007",
+              "sector": "Logistics",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "West Bend",
+              "state": "WI",
+              "zip_code": "53095",
+              "lat": 43.43,
+              "lng": -88.18,
+              "role": "hauler",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 8000,
+              "waste_tons_yr": 1735.0,
+              "search_index": "pete harmon kettle moraine tank lines logistics liquid waste hauler west bend wi"
+            },
+            "rank_score": 0.53,
+            "rank_justification": "Liquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.51,
+            "relationship_score": 0.25,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.53,
+            "relevance": 0.51,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Liquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.02,
+              "raw": 0.53
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn09",
+              "name": "Frank Nguyen",
+              "title": "Feedstock Manager",
+              "company": "Cedar Bend Digester",
+              "location": "Cedar Rapids, IA",
+              "profile_url": null,
+              "relationship_strength": 0.22,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "iowa",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "frank.nguyen@example.com",
+              "phone": "555-010-1009",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Cedar Rapids",
+              "state": "IA",
+              "zip_code": "52401",
+              "lat": 41.98,
+              "lng": -91.67,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 20000,
+              "waste_tons_yr": 4337.0,
+              "search_index": "frank nguyen cedar bend digester food manufacturers/processors anaerobic digester cedar rapids ia"
+            },
+            "rank_score": 0.5176,
+            "rank_justification": "Anaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.5,
+            "relationship_score": 0.22,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.52,
+            "relevance": 0.5,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.3,
+              "capacity_fit": 0.0,
+              "relationship": 0.0176,
+              "raw": 0.5176
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn01",
+              "name": "Annika Solberg",
+              "title": "Feedstock Director",
+              "company": "Black Earth Digester",
+              "location": "Black Earth, WI",
+              "profile_url": null,
+              "relationship_strength": 0.8,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Fixture says the digester takes liquid dairy residuals.",
+              "source": "fixture",
+              "email": "annika.solberg@example.com",
+              "phone": "555-010-1001",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Black Earth",
+              "state": "WI",
+              "zip_code": "53515",
+              "lat": 43.14,
+              "lng": -89.75,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 26000,
+              "waste_tons_yr": 5638.0,
+              "search_index": "annika solberg black earth digester food manufacturers/processors anaerobic digester black earth wi"
+            },
+            "rank_score": 0.384,
+            "rank_justification": "Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.8,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.38,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.064,
+              "raw": 0.384
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn18",
+              "name": "Casey Nguyen",
+              "title": "Logistics Manager",
+              "company": "Lakeside Hotel Scrap Hauling",
+              "location": "Chicago, IL",
+              "profile_url": null,
+              "relationship_strength": 0.15,
+              "last_interaction": null,
+              "tags": [
+                "hauler",
+                "hospitality",
+                "illinois"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Hospitality scraps, not dairy.",
+              "source": "fixture",
+              "email": "casey.nguyen@example.com",
+              "phone": "555-010-1018",
+              "sector": "Hospitality",
+              "sub_sector": "Liquid Waste Hauler",
+              "city": "Chicago",
+              "state": "IL",
+              "zip_code": "60601",
+              "lat": 41.88,
+              "lng": -87.63,
+              "role": "hauler",
+              "accepts": [
+                "hospitality food waste"
+              ],
+              "capacity_gal_week": 7000,
+              "waste_tons_yr": 180.0,
+              "search_index": "casey nguyen lakeside hotel scrap hauling hospitality liquid waste hauler chicago il"
+            },
+            "rank_score": 0.382,
+            "rank_justification": "Liquid Waste Hauler in Chicago, IL. Fixture accepts hospitality food waste. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.37,
+            "relationship_score": 0.15,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.38,
+            "relevance": 0.37,
+            "matching_expertise": [
+              "hospitality food waste"
+            ],
+            "why_good_match": "Liquid Waste Hauler in Chicago, IL. Fixture accepts hospitality food waste. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.25,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.012,
+              "raw": 0.382
+            },
+            "outlet_key": "hauler"
+          },
+          {
+            "contact": {
+              "id": "wn02",
+              "name": "Mara Ellison",
+              "title": "Outlet Manager",
+              "company": "Fox River Digester Co-op",
+              "location": "Fond du Lac, WI",
+              "profile_url": null,
+              "relationship_strength": 0.45,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "mara.ellison@example.com",
+              "phone": "555-010-1002",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Fond du Lac",
+              "state": "WI",
+              "zip_code": "54935",
+              "lat": 43.77,
+              "lng": -88.45,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 18000,
+              "waste_tons_yr": 3903.0,
+              "search_index": "mara ellison fox river digester co-op food manufacturers/processors anaerobic digester fond du lac wi"
+            },
+            "rank_score": 0.356,
+            "rank_justification": "Anaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.45,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.36,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.036,
+              "raw": 0.356
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn04",
+              "name": "Owen Brant",
+              "title": "Plant Lead",
+              "company": "Driftless Biogas Works",
+              "location": "Platteville, WI",
+              "profile_url": null,
+              "relationship_strength": 0.4,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Capacity sits under a 10k gal/week ask.",
+              "source": "fixture",
+              "email": "owen.brant@example.com",
+              "phone": "555-010-1004",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Platteville",
+              "state": "WI",
+              "zip_code": "53818",
+              "lat": 42.73,
+              "lng": -90.48,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 9000,
+              "waste_tons_yr": 1952.0,
+              "search_index": "owen brant driftless biogas works food manufacturers/processors anaerobic digester platteville wi"
+            },
+            "rank_score": 0.352,
+            "rank_justification": "Anaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.4,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.35,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.032,
+              "raw": 0.352
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn03",
+              "name": "Helen Voss",
+              "title": "Procurement Lead",
+              "company": "Lakeshore Whey Nutrition",
+              "location": "Green Bay, WI",
+              "profile_url": null,
+              "relationship_strength": 0.35,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "acid-whey",
+                "whey-buyer",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Buys acid whey rather than generating it.",
+              "source": "fixture",
+              "email": "helen.voss@example.com",
+              "phone": "555-010-1003",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Green Bay",
+              "state": "WI",
+              "zip_code": "54301",
+              "lat": 44.51,
+              "lng": -88.01,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 22000,
+              "waste_tons_yr": 4770.0,
+              "search_index": "helen voss lakeshore whey nutrition food manufacturers/processors dairy processing green bay wi"
+            },
+            "rank_score": 0.348,
+            "rank_justification": "Dairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.35,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.35,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Dairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.028,
+              "raw": 0.348
+            },
+            "outlet_key": "whey_buyer"
+          },
+          {
+            "contact": {
+              "id": "wn05",
+              "name": "Priya Nand",
+              "title": "Commodity Buyer",
+              "company": "Coulee Feed Blenders",
+              "location": "La Crosse, WI",
+              "profile_url": null,
+              "relationship_strength": 0.3,
+              "last_interaction": null,
+              "tags": [
+                "feed",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "priya.nand@example.com",
+              "phone": "555-010-1005",
+              "sector": "Food Wholesale/Retail",
+              "sub_sector": "Animal Feed Buyer",
+              "city": "La Crosse",
+              "state": "WI",
+              "zip_code": "54601",
+              "lat": 43.8,
+              "lng": -91.24,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 14000,
+              "waste_tons_yr": 3036.0,
+              "search_index": "priya nand coulee feed blenders food wholesale/retail animal feed buyer la crosse wi"
+            },
+            "rank_score": 0.34400000000000003,
+            "rank_justification": "Animal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.3,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.34,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Animal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.024,
+              "raw": 0.344
+            },
+            "outlet_key": "feed"
+          },
+          {
+            "contact": {
+              "id": "wn11",
+              "name": "Robin Cho",
+              "title": "Buyer",
+              "company": "Heartland Calf Nutrition",
+              "location": "Stevens Point, WI",
+              "profile_url": null,
+              "relationship_strength": 0.28,
+              "last_interaction": null,
+              "tags": [
+                "feed",
+                "acid-whey",
+                "dairy",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Capacity is well under 10k gal/week.",
+              "source": "fixture",
+              "email": "robin.cho@example.com",
+              "phone": "555-010-1011",
+              "sector": "Food Wholesale/Retail",
+              "sub_sector": "Animal Feed Buyer",
+              "city": "Stevens Point",
+              "state": "WI",
+              "zip_code": "54481",
+              "lat": 44.52,
+              "lng": -89.57,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 6000,
+              "waste_tons_yr": 1301.0,
+              "search_index": "robin cho heartland calf nutrition food wholesale/retail animal feed buyer stevens point wi"
+            },
+            "rank_score": 0.34240000000000004,
+            "rank_justification": "Animal Feed Buyer in Stevens Point, WI. Fixture accepts acid whey, dairy by-product. Capacity 6,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.28,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.34,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Animal Feed Buyer in Stevens Point, WI. Fixture accepts acid whey, dairy by-product. Capacity 6,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.0224,
+              "raw": 0.3424
+            },
+            "outlet_key": "feed"
+          },
+          {
+            "contact": {
+              "id": "wn08",
+              "name": "Dana Brooks",
+              "title": "Plant Engineer",
+              "company": "Twin Cities Whey Works",
+              "location": "Minneapolis, MN",
+              "profile_url": null,
+              "relationship_strength": 0.2,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "acid-whey",
+                "whey-buyer",
+                "minnesota",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Neighbor-state whey buyer.",
+              "source": "fixture",
+              "email": "dana.brooks@example.com",
+              "phone": "555-010-1008",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Minneapolis",
+              "state": "MN",
+              "zip_code": "55401",
+              "lat": 44.98,
+              "lng": -93.27,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "whey"
+              ],
+              "capacity_gal_week": 30000,
+              "waste_tons_yr": 6505.0,
+              "search_index": "dana brooks twin cities whey works food manufacturers/processors dairy processing minneapolis mn"
+            },
+            "rank_score": 0.336,
+            "rank_justification": "Dairy Processing in Minneapolis, MN. Fixture accepts acid whey, whey. Capacity 30,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.32,
+            "relationship_score": 0.2,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.34,
+            "relevance": 0.32,
+            "matching_expertise": [
+              "acid whey",
+              "whey"
+            ],
+            "why_good_match": "Dairy Processing in Minneapolis, MN. Fixture accepts acid whey, whey. Capacity 30,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.016,
+              "raw": 0.336
+            },
+            "outlet_key": "whey_buyer"
+          },
+          {
+            "contact": {
+              "id": "wn12",
+              "name": "Alex Quinn",
+              "title": "Business Development",
+              "company": "Valley Digester Co",
+              "location": "Tulare, CA",
+              "profile_url": null,
+              "relationship_strength": 0.15,
+              "last_interaction": null,
+              "tags": [
+                "digester",
+                "acid-whey",
+                "dairy",
+                "california",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Strong technical fit, far from Wisconsin.",
+              "source": "fixture",
+              "email": "alex.quinn@example.com",
+              "phone": "555-010-1012",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Anaerobic Digester",
+              "city": "Tulare",
+              "state": "CA",
+              "zip_code": "93274",
+              "lat": 36.21,
+              "lng": -119.35,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 40000,
+              "waste_tons_yr": 8674.0,
+              "search_index": "alex quinn valley digester co food manufacturers/processors anaerobic digester tulare ca"
+            },
+            "rank_score": 0.21200000000000002,
+            "rank_justification": "Anaerobic Digester in Tulare, CA. Fixture accepts acid whey, dairy by-product. Capacity 40,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.2,
+            "relationship_score": 0.15,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.21,
+            "relevance": 0.2,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Anaerobic Digester in Tulare, CA. Fixture accepts acid whey, dairy by-product. Capacity 40,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.0,
+              "capacity_fit": 0.0,
+              "relationship": 0.012,
+              "raw": 0.212
+            },
+            "outlet_key": "digester"
+          },
+          {
+            "contact": {
+              "id": "wn13",
+              "name": "Jordan Blake",
+              "title": "Commodity Manager",
+              "company": "Hill Country Feed Supply",
+              "location": "Austin, TX",
+              "profile_url": null,
+              "relationship_strength": 0.12,
+              "last_interaction": null,
+              "tags": [
+                "feed",
+                "acid-whey",
+                "dairy",
+                "texas",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "jordan.blake@example.com",
+              "phone": "555-010-1013",
+              "sector": "Food Wholesale/Retail",
+              "sub_sector": "Animal Feed Buyer",
+              "city": "Austin",
+              "state": "TX",
+              "zip_code": "78701",
+              "lat": 30.27,
+              "lng": -97.74,
+              "role": "outlet",
+              "accepts": [
+                "acid whey",
+                "dairy by-product"
+              ],
+              "capacity_gal_week": 20000,
+              "waste_tons_yr": 4337.0,
+              "search_index": "jordan blake hill country feed supply food wholesale/retail animal feed buyer austin tx"
+            },
+            "rank_score": 0.2096,
+            "rank_justification": "Animal Feed Buyer in Austin, TX. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.2,
+            "relationship_score": 0.12,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.21,
+            "relevance": 0.2,
+            "matching_expertise": [
+              "acid whey",
+              "dairy by-product"
+            ],
+            "why_good_match": "Animal Feed Buyer in Austin, TX. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.14,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.0,
+              "capacity_fit": 0.0,
+              "relationship": 0.0096,
+              "raw": 0.2096
+            },
+            "outlet_key": "feed"
+          },
+          {
+            "contact": {
+              "id": "wn16",
+              "name": "Tom Reilly",
+              "title": "Site Manager",
+              "company": "Marshfield Compost Yard",
+              "location": "Marshfield, WI",
+              "profile_url": null,
+              "relationship_strength": 0.2,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Takes solids, not liquid acid whey.",
+              "source": "fixture",
+              "email": "tom.reilly@example.com",
+              "phone": "555-010-1016",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Compost Buyer",
+              "city": "Marshfield",
+              "state": "WI",
+              "zip_code": "54449",
+              "lat": 44.67,
+              "lng": -90.17,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 5000,
+              "waste_tons_yr": 400.0,
+              "search_index": "tom reilly marshfield compost yard food manufacturers/processors compost buyer marshfield wi"
+            },
+            "rank_score": 0.196,
+            "rank_justification": "Compost Buyer in Marshfield, WI. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.18,
+            "relationship_score": 0.2,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.2,
+            "relevance": 0.18,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Marshfield, WI. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.016,
+              "raw": 0.196
+            },
+            "outlet_key": "compost"
+          },
+          {
+            "contact": {
+              "id": "wn19",
+              "name": "Sam Iverson",
+              "title": "Operator",
+              "company": "Door County Organics",
+              "location": "Sturgeon Bay, WI",
+              "profile_url": null,
+              "relationship_strength": 0.16,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "wisconsin",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Small yard, solids only.",
+              "source": "fixture",
+              "email": "sam.iverson@example.com",
+              "phone": "555-010-1019",
+              "sector": "Farm",
+              "sub_sector": "Compost Buyer",
+              "city": "Sturgeon Bay",
+              "state": "WI",
+              "zip_code": "54235",
+              "lat": 44.83,
+              "lng": -87.38,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 2000,
+              "waste_tons_yr": 150.0,
+              "search_index": "sam iverson door county organics farm compost buyer sturgeon bay wi"
+            },
+            "rank_score": 0.1928,
+            "rank_justification": "Compost Buyer in Sturgeon Bay, WI. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.18,
+            "relationship_score": 0.16,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.19,
+            "relevance": 0.18,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Sturgeon Bay, WI. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.0128,
+              "raw": 0.1928
+            },
+            "outlet_key": "compost"
+          },
+          {
+            "contact": {
+              "id": "wn17",
+              "name": "Morgan Hale",
+              "title": "Buyer",
+              "company": "Prairie Compost Exchange",
+              "location": "Rochester, MN",
+              "profile_url": null,
+              "relationship_strength": 0.1,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "minnesota",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company.",
+              "source": "fixture",
+              "email": "morgan.hale@example.com",
+              "phone": "555-010-1017",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Compost Buyer",
+              "city": "Rochester",
+              "state": "MN",
+              "zip_code": "55901",
+              "lat": 44.01,
+              "lng": -92.48,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 4000,
+              "waste_tons_yr": 320.0,
+              "search_index": "morgan hale prairie compost exchange food manufacturers/processors compost buyer rochester mn"
+            },
+            "rank_score": 0.188,
+            "rank_justification": "Compost Buyer in Rochester, MN. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.18,
+            "relationship_score": 0.1,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.19,
+            "relevance": 0.18,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Rochester, MN. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.008,
+              "raw": 0.188
+            },
+            "outlet_key": "compost"
+          },
+          {
+            "contact": {
+              "id": "wn14",
+              "name": "Luis Ortega",
+              "title": "Plant Manager",
+              "company": "Capitol Dairy Foods",
+              "location": "Madison, WI",
+              "profile_url": null,
+              "relationship_strength": 0.5,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "generator",
+                "wisconsin",
+                "acid-whey"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Generates acid whey. Not an outlet.",
+              "source": "fixture",
+              "email": "luis.ortega@example.com",
+              "phone": "555-010-1014",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Madison",
+              "state": "WI",
+              "zip_code": "53703",
+              "lat": 43.07,
+              "lng": -89.4,
+              "role": "generator",
+              "accepts": [],
+              "capacity_gal_week": null,
+              "waste_tons_yr": 2602.0,
+              "search_index": "luis ortega capitol dairy foods food manufacturers/processors dairy processing madison wi"
+            },
+            "rank_score": 0.18,
+            "rank_justification": "Dairy Processing in Madison, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.13999999999999999,
+            "relationship_score": 0.5,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.18,
+            "relevance": 0.14,
+            "matching_expertise": [
+              "Dairy Processing"
+            ],
+            "why_good_match": "Dairy Processing in Madison, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.02,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.04,
+              "raw": 0.18
+            },
+            "outlet_key": "generator"
+          },
+          {
+            "contact": {
+              "id": "wn15",
+              "name": "June Adler",
+              "title": "Sustainability Manager",
+              "company": "Northwoods Dairy Processors",
+              "location": "Eau Claire, WI",
+              "profile_url": null,
+              "relationship_strength": 0.18,
+              "last_interaction": null,
+              "tags": [
+                "dairy",
+                "generator",
+                "wisconsin"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Generator, not an outlet.",
+              "source": "fixture",
+              "email": "june.adler@example.com",
+              "phone": "555-010-1015",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Dairy Processing",
+              "city": "Eau Claire",
+              "state": "WI",
+              "zip_code": "54701",
+              "lat": 44.81,
+              "lng": -91.5,
+              "role": "generator",
+              "accepts": [],
+              "capacity_gal_week": null,
+              "waste_tons_yr": 1735.0,
+              "search_index": "june adler northwoods dairy processors food manufacturers/processors dairy processing eau claire wi"
+            },
+            "rank_score": 0.15439999999999998,
+            "rank_justification": "Dairy Processing in Eau Claire, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.13999999999999999,
+            "relationship_score": 0.18,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.15,
+            "relevance": 0.14,
+            "matching_expertise": [
+              "Dairy Processing"
+            ],
+            "why_good_match": "Dairy Processing in Eau Claire, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.02,
+              "geo_fit": 0.12,
+              "capacity_fit": 0.0,
+              "relationship": 0.0144,
+              "raw": 0.1544
+            },
+            "outlet_key": "generator"
+          },
+          {
+            "contact": {
+              "id": "wn20",
+              "name": "Riley Santos",
+              "title": "Buyer",
+              "company": "Gulf Compost Co-op",
+              "location": "Lakeland, FL",
+              "profile_url": null,
+              "relationship_strength": 0.05,
+              "last_interaction": null,
+              "tags": [
+                "compost",
+                "organics",
+                "florida",
+                "outlet"
+              ],
+              "notes": "Fictional spike contact. Not a real person or company. Far from Wisconsin and wrong material.",
+              "source": "fixture",
+              "email": "riley.santos@example.com",
+              "phone": "555-010-1020",
+              "sector": "Food Manufacturers/Processors",
+              "sub_sector": "Compost Buyer",
+              "city": "Lakeland",
+              "state": "FL",
+              "zip_code": "33801",
+              "lat": 28.04,
+              "lng": -81.95,
+              "role": "outlet",
+              "accepts": [
+                "food waste solids"
+              ],
+              "capacity_gal_week": 3000,
+              "waste_tons_yr": 210.0,
+              "search_index": "riley santos gulf compost co-op food manufacturers/processors compost buyer lakeland fl"
+            },
+            "rank_score": 0.064,
+            "rank_justification": "Compost Buyer in Lakeland, FL. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "relevance_score": 0.06,
+            "relationship_score": 0.05,
+            "recency_score": 0.5,
+            "connector_bonus": 0.0,
+            "risk_discount": 0.0,
+            "match_score": 0.06,
+            "relevance": 0.06,
+            "matching_expertise": [
+              "food waste solids"
+            ],
+            "why_good_match": "Compost Buyer in Lakeland, FL. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "score_breakdown": {
+              "stream_fit": 0.0,
+              "outlet_fit": 0.06,
+              "geo_fit": 0.0,
+              "capacity_fit": 0.0,
+              "relationship": 0.004,
+              "raw": 0.064
+            },
+            "outlet_key": "compost"
+          }
+        ],
+        "total_candidates": 20,
+        "total_found": 20,
+        "need_spec_id": "need-8cae14fcc8c3"
+      },
+      "drafts": [
+        {
+          "contact_id": "wn10",
+          "name": "Kelly Moss",
+          "company": "Driftless Cross-State Cartage",
+          "draft": {
+            "channel": "email",
+            "subject": "dairy by-product in IA",
+            "body": "Hi Kelly,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Driftless Cross-State Cartage in Dubuque, IA is on our fixture list as a Liquid Waste Hauler.\n\nLiquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can haul this stream on a weekly basis? I have you at kelly.moss@example.com and 555-010-1010.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 537
+          }
+        },
+        {
+          "contact_id": "wn06",
+          "name": "Chris Daley",
+          "company": "Badger Liquid Haul",
+          "draft": {
+            "channel": "email",
+            "subject": "dairy by-product in IA",
+            "body": "Hi Chris,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Badger Liquid Haul in Appleton, WI is on our fixture list as a Liquid Waste Hauler.\n\nLiquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can haul this stream on a weekly basis? I have you at chris.daley@example.com and 555-010-1006.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 529
+          }
+        },
+        {
+          "contact_id": "wn07",
+          "name": "Pete Harmon",
+          "company": "Kettle Moraine Tank Lines",
+          "draft": {
+            "channel": "email",
+            "subject": "dairy by-product in IA",
+            "body": "Hi Pete,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Kettle Moraine Tank Lines in West Bend, WI is on our fixture list as a Liquid Waste Hauler.\n\nLiquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can haul this stream on a weekly basis? I have you at pete.harmon@example.com and 555-010-1007.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 536
+          }
+        },
+        {
+          "contact_id": "wn09",
+          "name": "Frank Nguyen",
+          "company": "Cedar Bend Digester",
+          "draft": {
+            "channel": "email",
+            "subject": "dairy by-product in IA",
+            "body": "Hi Frank,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Cedar Bend Digester in Cedar Rapids, IA is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at frank.nguyen@example.com and 555-010-1009.\n\nDRAFT ONLY. This note was not sent.\n",
+            "tone": "professional",
+            "char_count": 523
+          }
+        }
+      ],
+      "legacy_intro_for_top_match": "Hi Kelly,\n\nI came across someone on LinkedIn who's looking for help with dairy by-product, acid whey - right up your alley!\n\nThey seem like a great fit for your expertise. Would you be open to a quick intro? Happy to connect you if you have 15-20 mins to chat with them.\n\nLet me know!",
+      "summary": "**CONNECTOR OPPORTUNITY**\n\nSomeone needs: dairy, hauler\n\nFound 5 contacts from your network who could help:\n\n1. **Kelly Moss** (Dispatch Manager) - Match: 0.72\n   Expertise: dairy by-product, acid whey\n   Why: Liquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\n2. **Chris Daley** (Dispatcher) - Match: 0.55\n   Expertise: acid whey, dairy by-product\n   Why: Liquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\n3. **Pete Harmon** (Owner) - Match: 0.53\n   Expertise: acid whey, dairy by-product\n   Why: Liquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\n4. **Frank Nguyen** (Feedstock Manager) - Match: 0.52\n   Expertise: acid whey, dairy by-product\n   Why: Anaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\n5. **Annika Solberg** (Feedstock Director) - Match: 0.38\n   Expertise: acid whey, dairy by-product\n   Why: Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\n\n**NEXT ACTIONS:**\n1. Review the draft for Kelly Moss (do not send it from this tool)\n2. If a person decides to send it, log the reply, then use the follow-up dates\n3. Track outcome on the pipeline board. Cards stay in drafted until a person acts.\n\n**VALUE**: A reviewed draft is the whole product of this run. Nothing was emailed.\n",
+      "follow_up_schedule": {
+        "policy": "drafts_only_never_send",
+        "as_of": "2026-12-16",
+        "day_count": "calendar days, not business days",
+        "note": "The board stage stays drafted. Dates after day 0 are a reminder list for a person.",
+        "items": [
+          {
+            "contact_id": "wn10",
+            "name": "Kelly Moss",
+            "company": "Driftless Cross-State Cartage",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          },
+          {
+            "contact_id": "wn06",
+            "name": "Chris Daley",
+            "company": "Badger Liquid Haul",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          },
+          {
+            "contact_id": "wn07",
+            "name": "Pete Harmon",
+            "company": "Kettle Moraine Tank Lines",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          },
+          {
+            "contact_id": "wn09",
+            "name": "Frank Nguyen",
+            "company": "Cedar Bend Digester",
+            "steps": [
+              {
+                "date": "2026-12-16",
+                "action": "Review the draft. Do not send it from this tool.",
+                "planned_stage": "drafted"
+              },
+              {
+                "date": "2026-12-20",
+                "action": "If a person already sent the draft and there is no reply, write follow-up 1.",
+                "planned_stage": "follow_up_1"
+              },
+              {
+                "date": "2026-12-27",
+                "action": "If there is still no reply, write follow-up 2.",
+                "planned_stage": "follow_up_2"
+              },
+              {
+                "date": "2027-01-06",
+                "action": "Close the card or book a fit call.",
+                "planned_stage": "warm_intro"
+              }
+            ]
+          }
+        ]
+      },
+      "pipeline_board": {
+        "policy": "drafts_only_never_send",
+        "as_of": "2026-12-16",
+        "stage_counts": {
+          "drafted": 4,
+          "backlog": 16
+        },
+        "cards": [
+          {
+            "id": "card-wn10",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn10",
+            "stage": "drafted",
+            "rank_score": 0.72,
+            "rank_justification": "Liquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "dairy by-product in IA",
+                "body": "Hi Kelly,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Driftless Cross-State Cartage in Dubuque, IA is on our fixture list as a Liquid Waste Hauler.\n\nLiquid Waste Hauler in Dubuque, IA. Fixture accepts dairy by-product, acid whey. Capacity 16,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can haul this stream on a weekly basis? I have you at kelly.moss@example.com and 555-010-1010.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 537
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Kelly Moss",
+            "company": "Driftless Cross-State Cartage",
+            "location": "Dubuque, IA",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn06",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn06",
+            "stage": "drafted",
+            "rank_score": 0.55,
+            "rank_justification": "Liquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "dairy by-product in IA",
+                "body": "Hi Chris,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Badger Liquid Haul in Appleton, WI is on our fixture list as a Liquid Waste Hauler.\n\nLiquid Waste Hauler in Appleton, WI. Fixture accepts acid whey, dairy by-product. Capacity 12,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can haul this stream on a weekly basis? I have you at chris.daley@example.com and 555-010-1006.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 529
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Chris Daley",
+            "company": "Badger Liquid Haul",
+            "location": "Appleton, WI",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn07",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn07",
+            "stage": "drafted",
+            "rank_score": 0.53,
+            "rank_justification": "Liquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "dairy by-product in IA",
+                "body": "Hi Pete,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Kettle Moraine Tank Lines in West Bend, WI is on our fixture list as a Liquid Waste Hauler.\n\nLiquid Waste Hauler in West Bend, WI. Fixture accepts acid whey, dairy by-product. Capacity 8,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can haul this stream on a weekly basis? I have you at pete.harmon@example.com and 555-010-1007.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 536
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Pete Harmon",
+            "company": "Kettle Moraine Tank Lines",
+            "location": "West Bend, WI",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn09",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn09",
+            "stage": "drafted",
+            "rank_score": 0.52,
+            "rank_justification": "Anaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [
+              {
+                "channel": "email",
+                "subject": "dairy by-product in IA",
+                "body": "Hi Frank,\n\nWaste Network is brokering an ongoing dairy by-product stream in IA. Cedar Bend Digester in Cedar Rapids, IA is on our fixture list as an Anaerobic Digester.\n\nAnaerobic Digester in Cedar Rapids, IA. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.\n\nWould you have 20 minutes for a fit call about whether you can receive this stream? I have you at frank.nguyen@example.com and 555-010-1009.\n\nDRAFT ONLY. This note was not sent.\n",
+                "tone": "professional",
+                "char_count": 523
+              }
+            ],
+            "next_action_date": "2026-12-16T00:00:00",
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Frank Nguyen",
+            "company": "Cedar Bend Digester",
+            "location": "Cedar Rapids, IA",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn01",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn01",
+            "stage": "backlog",
+            "rank_score": 0.38,
+            "rank_justification": "Anaerobic Digester in Black Earth, WI. Fixture accepts acid whey, dairy by-product. Capacity 26,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Annika Solberg",
+            "company": "Black Earth Digester",
+            "location": "Black Earth, WI",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn18",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn18",
+            "stage": "backlog",
+            "rank_score": 0.38,
+            "rank_justification": "Liquid Waste Hauler in Chicago, IL. Fixture accepts hospitality food waste. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Casey Nguyen",
+            "company": "Lakeside Hotel Scrap Hauling",
+            "location": "Chicago, IL",
+            "sub_sector": "Liquid Waste Hauler"
+          },
+          {
+            "id": "card-wn02",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn02",
+            "stage": "backlog",
+            "rank_score": 0.36,
+            "rank_justification": "Anaerobic Digester in Fond du Lac, WI. Fixture accepts acid whey, dairy by-product. Capacity 18,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Mara Ellison",
+            "company": "Fox River Digester Co-op",
+            "location": "Fond du Lac, WI",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn04",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn04",
+            "stage": "backlog",
+            "rank_score": 0.35,
+            "rank_justification": "Anaerobic Digester in Platteville, WI. Fixture accepts acid whey, dairy by-product. Capacity 9,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Owen Brant",
+            "company": "Driftless Biogas Works",
+            "location": "Platteville, WI",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn03",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn03",
+            "stage": "backlog",
+            "rank_score": 0.35,
+            "rank_justification": "Dairy Processing in Green Bay, WI. Fixture accepts acid whey, dairy by-product. Capacity 22,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Helen Voss",
+            "company": "Lakeshore Whey Nutrition",
+            "location": "Green Bay, WI",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn05",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn05",
+            "stage": "backlog",
+            "rank_score": 0.34,
+            "rank_justification": "Animal Feed Buyer in La Crosse, WI. Fixture accepts acid whey, dairy by-product. Capacity 14,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Priya Nand",
+            "company": "Coulee Feed Blenders",
+            "location": "La Crosse, WI",
+            "sub_sector": "Animal Feed Buyer"
+          },
+          {
+            "id": "card-wn11",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn11",
+            "stage": "backlog",
+            "rank_score": 0.34,
+            "rank_justification": "Animal Feed Buyer in Stevens Point, WI. Fixture accepts acid whey, dairy by-product. Capacity 6,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Robin Cho",
+            "company": "Heartland Calf Nutrition",
+            "location": "Stevens Point, WI",
+            "sub_sector": "Animal Feed Buyer"
+          },
+          {
+            "id": "card-wn08",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn08",
+            "stage": "backlog",
+            "rank_score": 0.34,
+            "rank_justification": "Dairy Processing in Minneapolis, MN. Fixture accepts acid whey, whey. Capacity 30,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Dana Brooks",
+            "company": "Twin Cities Whey Works",
+            "location": "Minneapolis, MN",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn12",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn12",
+            "stage": "backlog",
+            "rank_score": 0.21,
+            "rank_justification": "Anaerobic Digester in Tulare, CA. Fixture accepts acid whey, dairy by-product. Capacity 40,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Alex Quinn",
+            "company": "Valley Digester Co",
+            "location": "Tulare, CA",
+            "sub_sector": "Anaerobic Digester"
+          },
+          {
+            "id": "card-wn13",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn13",
+            "stage": "backlog",
+            "rank_score": 0.21,
+            "rank_justification": "Animal Feed Buyer in Austin, TX. Fixture accepts acid whey, dairy by-product. Capacity 20,000 gal/week. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Jordan Blake",
+            "company": "Hill Country Feed Supply",
+            "location": "Austin, TX",
+            "sub_sector": "Animal Feed Buyer"
+          },
+          {
+            "id": "card-wn16",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn16",
+            "stage": "backlog",
+            "rank_score": 0.2,
+            "rank_justification": "Compost Buyer in Marshfield, WI. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Tom Reilly",
+            "company": "Marshfield Compost Yard",
+            "location": "Marshfield, WI",
+            "sub_sector": "Compost Buyer"
+          },
+          {
+            "id": "card-wn19",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn19",
+            "stage": "backlog",
+            "rank_score": 0.19,
+            "rank_justification": "Compost Buyer in Sturgeon Bay, WI. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Sam Iverson",
+            "company": "Door County Organics",
+            "location": "Sturgeon Bay, WI",
+            "sub_sector": "Compost Buyer"
+          },
+          {
+            "id": "card-wn17",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn17",
+            "stage": "backlog",
+            "rank_score": 0.19,
+            "rank_justification": "Compost Buyer in Rochester, MN. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Morgan Hale",
+            "company": "Prairie Compost Exchange",
+            "location": "Rochester, MN",
+            "sub_sector": "Compost Buyer"
+          },
+          {
+            "id": "card-wn14",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn14",
+            "stage": "backlog",
+            "rank_score": 0.18,
+            "rank_justification": "Dairy Processing in Madison, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Luis Ortega",
+            "company": "Capitol Dairy Foods",
+            "location": "Madison, WI",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn15",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn15",
+            "stage": "backlog",
+            "rank_score": 0.15,
+            "rank_justification": "Dairy Processing in Eau Claire, WI. Fixture does not list this stream as something they take. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "June Adler",
+            "company": "Northwoods Dairy Processors",
+            "location": "Eau Claire, WI",
+            "sub_sector": "Dairy Processing"
+          },
+          {
+            "id": "card-wn20",
+            "need_spec_id": "need-8cae14fcc8c3",
+            "contact_id": "wn20",
+            "stage": "backlog",
+            "rank_score": 0.06,
+            "rank_justification": "Compost Buyer in Lakeland, FL. Fixture accepts food waste solids. Score is a fixture heuristic, not a chemistry or permit check.",
+            "drafts": [],
+            "next_action_date": null,
+            "status_tags": [
+              "draft_only",
+              "do_not_send"
+            ],
+            "outcome": null,
+            "created_at": "2026-12-16T00:00:00",
+            "updated_at": "2026-12-16T00:00:00",
+            "name": "Riley Santos",
+            "company": "Gulf Compost Co-op",
+            "location": "Lakeland, FL",
+            "sub_sector": "Compost Buyer"
+          }
+        ]
+      },
+      "emails_sent": 0,
+      "messages_sent": 0,
+      "stages_used": [
+        "backlog",
+        "drafted"
+      ]
+    },
+    "weakest": {
+      "ask": "Looking for a sustainable packaging supplier for food products in San Francisco",
+      "as_of": "2026-12-16",
+      "fixture_count": 20,
+      "need": {
+        "author": "Waste Network",
+        "need_type": "supplier",
+        "keywords": [
+          "packaging",
+          "sustainability",
+          "supplier",
+          "food-packaging"
+        ],
+        "context": "Looking for a sustainable packaging supplier for food products in San Francisco"
+      },
+      "need_spec": {
+        "id": "need-f2aac478d18a",
+        "created_at": "2026-12-16T00:00:00",
+        "user_id": "default_user",
+        "raw_input": "Looking for a sustainable packaging supplier for food products in San Francisco",
+        "objective_type": "partner",
+        "target_persona": {
+          "industry": [
+            "dairy waste"
+          ],
+          "company_type": [
+            "digester",
+            "hauler",
+            "feed",
+            "compost",
+            "whey buyer"
+          ]
+        },
+        "geography": [],
+        "keywords_must": [
+          "packaging",
+          "sustainability",
+          "supplier",
+          "food-packaging"
+        ],
+        "keywords_avoid": [],
+        "time_urgency": "medium",
+        "ask_shape": "20-min fit call, draft only"
+      },
+      "need_spec_note": "objective_type is partner because the model has no outlet or broker value.",
+      "ranked_contacts": {
+        "author_need": "Waste Network needs supplier",
+        "keywords": [
+          "packaging",
+          "sustainability",
+          "supplier",
+          "food-packaging"
+        ],
+        "stream": null,
+        "geography": [],
+        "volume_gal_week": null,
+        "matches": [],
+        "total_candidates": 0,
+        "total_found": 0,
+        "need_spec_id": "need-f2aac478d18a"
+      },
+      "drafts": [],
+      "legacy_intro_for_top_match": null,
+      "summary": "No connector opportunities found. Keep monitoring for posts that match your network's expertise.",
+      "follow_up_schedule": {
+        "policy": "drafts_only_never_send",
+        "as_of": "2026-12-16",
+        "day_count": "calendar days, not business days",
+        "note": "The board stage stays drafted. Dates after day 0 are a reminder list for a person.",
+        "items": []
+      },
+      "pipeline_board": {
+        "policy": "drafts_only_never_send",
+        "as_of": "2026-12-16",
+        "stage_counts": {},
+        "cards": []
+      },
+      "emails_sent": 0,
+      "messages_sent": 0,
+      "stages_used": []
+    }
+  }
+}
